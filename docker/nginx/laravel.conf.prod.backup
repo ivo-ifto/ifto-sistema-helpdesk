@@ -1,0 +1,37 @@
+server {
+	listen 8000 ssl;
+	listen [::]:8000 ssl;
+	#listen 8000;
+	#listen [::]:8000;	
+	index index.php;
+	root /var/www/public;
+	client_max_body_size 100M;
+	
+	#server_name localhost;
+	server_tokens off;
+
+	server_name intranet.palmas.to.leg.br www.intranet.palmas.to.leg.br;
+	ssl_certificate /etc/nginx/conf.d/intranet.palmas.to.leg.br.crt;
+	ssl_certificate_key /etc/nginx/conf.d/intranet.palmas.to.leg.br.key;
+    ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+    ssl_prefer_server_ciphers on;
+    ssl_ciphers 'EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH';
+	
+	location ~ \.php$ {
+		try_files $uri = 404;
+		fastcgi_split_path_info ^(.+\.php)(/+)$;
+		fastcgi_pass app:9000;
+		fastcgi_index index.php;
+		include fastcgi_params;
+		fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+		fastcgi_param PATH_INFO $fastcgi_path_info;
+	} 	
+
+	location /api {
+		try_files $uri $uri/ /index.php?$query_string;
+		gzip_static on;
+	}
+	
+	error_log /var/log/nginx/error.log;
+	access_log /var/log/nginx/access.log;
+}

@@ -1,0 +1,10 @@
+/* ./src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.btn-light {
+    color: black;
+    background-color: rgb(248, 249, 250);
+    border-color: rgb(248, 249, 250);
+  }
